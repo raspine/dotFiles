@@ -88,12 +88,6 @@ end
 
 vim.api.nvim_create_user_command('DeleteBranch', function(o) M.delete_branch(o.args) end, { nargs = 1 })
 vim.api.nvim_create_user_command('WipeReg', M.wipe_reg, {})
--- Replaces the cd-hook plugin: :Cd {dir} changes directory and sets up the
--- workspace. Plain :cd is left alone (InitWorkspace wipes buffers).
-vim.api.nvim_create_user_command('Cd', function(o)
-  vim.cmd.cd(vim.fn.fnameescape(o.args))
-  M.init_workspace()
-end, { nargs = 1, complete = 'dir' })
 
 -- Vimscript-callable names, so `:call InitWorkspace()` habits keep working.
 vim.cmd([[

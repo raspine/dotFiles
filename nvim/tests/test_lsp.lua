@@ -29,11 +29,12 @@ end
 
 T.test('LspAttach maps in lua buffer', function()
   attach('sample.lua', 'lua_ls')
-  for _, lhs in ipairs({ 'gd', 'gy', 'gr', 'K', '[g', ']g', '\\rn', '\\a', '\\ac', '\\qf', '\\o', '\\O', '\\f', '<Tab>' }) do
+  for _, lhs in ipairs({ 'gd', 'gy', 'gr', 'K', '[g', ']g', '\\rn', '\\a', '\\ac', '\\qf', '\\o', '\\O', '<Tab>' }) do
     local m = vim.fn.maparg(lhs, 'n', false, true)
     T.eq(m.buffer, 1, 'buffer-local n ' .. lhs)
   end
-  for _, lhs in ipairs({ '\\a', '\\f', '<Tab>', '<S-Tab>' }) do
+  T.ok(vim.fn.maparg('\\f', 'n', false, true).buffer ~= 1, 'LSP <leader>f dropped')
+  for _, lhs in ipairs({ '\\a', '<Tab>', '<S-Tab>' }) do
     T.eq(vim.fn.maparg(lhs, 'x', false, true).buffer, 1, 'buffer-local x ' .. lhs)
   end
 end)

@@ -22,19 +22,9 @@ T.test('xc keeps vim syntax', function()
   T.eq(vim.bo.syntax, 'xc')
 end)
 
-T.test('function textobject maps', function()
-  T.ok(vim.fn.maparg('af', 'o') ~= '', 'o af')
-  T.ok(vim.fn.maparg('if', 'x') ~= '', 'x if')
-end)
-
-T.test('daf deletes the lua function', function()
-  edit('sample.lua')
-  local before = vim.api.nvim_buf_line_count(0)
-  vim.api.nvim_win_set_cursor(0, { 4, 2 }) -- inside M.add
-  vim.cmd('normal daf')
-  T.eq(vim.api.nvim_buf_line_count(0), before - 3) -- charwise: 4 lines collapse to 1 empty line
-  T.ok(not table.concat(vim.api.nvim_buf_get_lines(0, 0, -1, false), '\n'):find('M.add'), 'function still present')
-  vim.cmd('edit!')
+T.test('function textobjects dropped', function()
+  T.eq(vim.fn.maparg('af', 'o'), '')
+  T.eq(vim.fn.maparg('if', 'x'), '')
 end)
 
 T.test('cpp folds come from treesitter', function()

@@ -21,12 +21,13 @@ T.test('cd_work changes to an existing dir', function()
   T.eq(vim.fn.resolve(vim.fn.getcwd()), vim.fn.resolve(d))
 end)
 
-T.test(':Cd into non-repo warns, not errors', function()
+T.test('InitWorkspace (\\ww) in a non-repo warns, not errors', function()
+  vim.cmd('cd ' .. tmpdir())
   local got = {}
   local orig = vim.notify
   vim.notify = function(msg, level) table.insert(got, { msg, level }) end
   vim.v.errmsg = ''
-  local ok, err = pcall(vim.cmd, 'Cd ' .. tmpdir())
+  local ok, err = pcall(F.init_workspace)
   vim.notify = orig
   T.ok(ok, tostring(err))
   T.eq(vim.v.errmsg, '')
@@ -85,7 +86,7 @@ end)
 T.test('commands and vimscript wrappers exist', function()
   T.eq(vim.fn.exists(':DeleteBranch'), 2)
   T.eq(vim.fn.exists(':WipeReg'), 2)
-  T.eq(vim.fn.exists(':Cd'), 2)
+  T.eq(vim.fn.exists(':Cd'), 0, ':Cd dropped')
   for _, fn in ipairs({ 'InitWorkspace', 'SmartSave', 'DeleteHiddenBuffers' }) do
     T.eq(vim.fn.exists('*' .. fn), 1, fn)
   end

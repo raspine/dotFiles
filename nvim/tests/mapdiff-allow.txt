@@ -11,3 +11,9 @@ i	<Down>	# coc completion-menu internals
 i	<Up>	# coc completion-menu internals
 i	<PageDown>	# coc completion-menu internals
 i	<PageUp>	# coc completion-menu internals
+n	\f	# LSP format map dropped at user's request (use :Format; cpp keeps :MyClangFormat)
+x	\f	# same
+o	af	# function textobjects dropped at user's request
+o	if	# same
+x	af	# same
+x	if	# same

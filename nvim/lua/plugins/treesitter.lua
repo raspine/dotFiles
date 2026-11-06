@@ -1,4 +1,4 @@
--- Treesitter highlighting + function textobjects (if/af, as coc-funcobj was).
+-- Treesitter highlighting and folds.
 -- Languages without a parser (xc, openscad) keep their Vim syntax plugins.
 local langs = {
   'c', 'cpp', 'python', 'javascript', 'typescript', 'tsx', 'json', 'lua', 'bash',
@@ -25,21 +25,6 @@ return {
         pattern = filetypes,
         callback = function(ev) pcall(vim.treesitter.start, ev.buf) end,
       })
-    end,
-  },
-  {
-    'nvim-treesitter/nvim-treesitter-textobjects',
-    branch = 'main',
-    lazy = false,
-    config = function()
-      require('nvim-treesitter-textobjects').setup({ select = { lookahead = true } })
-      local select = require('nvim-treesitter-textobjects.select')
-      vim.keymap.set({ 'x', 'o' }, 'af', function()
-        select.select_textobject('@function.outer', 'textobjects')
-      end, { desc = 'around function' })
-      vim.keymap.set({ 'x', 'o' }, 'if', function()
-        select.select_textobject('@function.inner', 'textobjects')
-      end, { desc = 'inside function' })
     end,
   },
 }

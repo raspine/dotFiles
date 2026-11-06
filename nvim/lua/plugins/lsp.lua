@@ -15,10 +15,7 @@ local function on_attach(ev)
   map('n', 'gr', vim.lsp.buf.references, 'references')
   map('n', 'K', vim.lsp.buf.hover, 'hover')
   map('n', '<leader>rn', vim.lsp.buf.rename, 'rename')
-  -- cpp.vim maps <leader>f to :MyClangFormat (monorepo-aware); keep that.
-  if vim.bo[buf].filetype ~= 'cpp' then
-    map({ 'n', 'x' }, '<leader>f', function() vim.lsp.buf.format({ async = true }) end, 'format')
-  end
+  -- (no <leader>f: use :Format; cpp.vim maps it to :MyClangFormat)
   map({ 'n', 'x' }, '<leader>a', vim.lsp.buf.code_action, 'code action')
   map('n', '<leader>ac', vim.lsp.buf.code_action, 'code action (line)')
   map('n', '<leader>qf', function()
