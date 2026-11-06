@@ -91,6 +91,10 @@ T.test('commands and vimscript wrappers exist', function()
   end
 end)
 
+T.test('DeleteBranch callable from vimscript (\\gd map)', function()
+  T.eq(vim.fn.exists('*DeleteBranch'), 1)
+end)
+
 T.test('wipe_reg clears registers but keeps e', function()
   vim.fn.setreg('a', 'x'); vim.fn.setreg('e', 'keep')
   F.wipe_reg()

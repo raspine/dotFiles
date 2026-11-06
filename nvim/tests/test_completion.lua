@@ -36,10 +36,12 @@ T.test('blink is the completion engine', function()
   T.ok(pcall(require, 'blink.cmp'), 'blink.cmp not loadable')
 end)
 
-T.test('completion disabled in markdown, enabled in lua', function()
+T.test('completion disabled in copilot-chat and prompt buffers, enabled in lua', function()
   local enabled = require('blink.cmp.config').enabled
-  vim.cmd('edit ' .. T.fixture('sample.md'))
-  T.eq(enabled(), false, 'markdown')
+  vim.cmd('enew'); vim.bo.filetype = 'copilot-chat'
+  T.eq(enabled(), false, 'copilot-chat')
+  vim.cmd('enew'); vim.bo.buftype = 'prompt'
+  T.eq(enabled(), false, 'prompt')
   vim.cmd('edit ' .. T.fixture('sample.lua'))
   T.eq(enabled(), true, 'lua')
 end)
@@ -51,6 +53,19 @@ end)
 
 T.test('copilot.lua suggestion module available', function()
   T.ok(pcall(require, 'copilot.suggestion'), 'copilot.suggestion not loadable')
+end)
+
+T.test('copilot enabled for markdown and yaml', function()
+  require('copilot') -- lazy-loaded on InsertEnter
+  local ft = require('copilot.config').filetypes
+  T.eq(ft.markdown, true)
+  T.eq(ft.yaml, true)
+end)
+
+T.test('markdown: no completion menu sources but blink <Tab> mapped for copilot', function()
+  vim.cmd('edit ' .. T.fixture('sample.md'))
+  T.ok(blink_owns_tab(), 'no blink <Tab> in markdown, copilot suggestions cannot be accepted')
+  T.eq(require('blink.cmp.config').sources.per_filetype.markdown, {})
 end)
 
 T.test('no errors', function() T.eq(vim.v.errmsg, '') end)

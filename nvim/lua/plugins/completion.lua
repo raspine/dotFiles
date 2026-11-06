@@ -14,10 +14,10 @@ return {
     version = '1.*',
     lazy = false,
     opts = {
-      -- off in markdown and the CopilotChat buffer (was b:coc_suggest_disable)
-      enabled = function()
-        return not vim.tbl_contains({ 'markdown', 'copilot-chat' }, vim.bo.filetype)
-      end,
+      -- off in the CopilotChat buffer. In markdown blink stays enabled (its
+      -- <Tab> accepts Copilot) but has no sources, so no menu — as in gvim,
+      -- where b:coc_suggest_disable turned off coc but kept Copilot.
+      enabled = function() return vim.bo.filetype ~= 'copilot-chat' end,
       keymap = {
         preset = 'none',
         ['<Tab>'] = { copilot_accept, 'select_next', 'fallback' },
@@ -33,7 +33,10 @@ return {
         documentation = { auto_show = true },
       },
       signature = { enabled = true },
-      sources = { default = { 'lsp', 'path', 'snippets', 'buffer' } },
+      sources = {
+        default = { 'lsp', 'path', 'snippets', 'buffer' },
+        per_filetype = { markdown = {} },
+      },
     },
   },
 }

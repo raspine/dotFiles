@@ -12,6 +12,8 @@ return {
         keymap = { accept = false, next = '<M-]>', prev = '<M-[>', dismiss = '<C-]>' },
       },
       panel = { enabled = false },
+      -- copilot.lua disables these by default; copilot.vim (gvim) did not
+      filetypes = { markdown = true, yaml = true },
     },
   },
   {

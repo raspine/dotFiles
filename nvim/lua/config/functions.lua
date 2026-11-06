@@ -106,6 +106,9 @@ endfunction
 function! DeleteHiddenBuffers() abort
   lua require('config.functions').delete_hidden_buffers()
 endfunction
+function! DeleteBranch(branch) abort
+  call v:lua.require('config.functions').delete_branch(a:branch)
+endfunction
 ]])
 
 return M

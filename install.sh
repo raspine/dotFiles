@@ -24,20 +24,21 @@ install_packages() { #{{{
 } #}}}
 
 clever_ln_s() {
-  if [ -f $2 ] && [ ! -L $2 ]; then
-    # regular file, make backup
-    mv $2 $2_bak
-  elif [ -L $2 ]; then
-    # already symlink
-    return
+  if [ -L "$2" ]; then
+    # keep a working symlink, replace a broken one
+    [ -e "$2" ] && return
+    rm "$2"
+  elif [ -e "$2" ]; then
+    # regular file or directory, make backup
+    mv "$2" "$2_bak"
   fi
-  ln -s $1 $2
+  ln -s "$1" "$2"
 }
 
 while true; do
 read -p "Install packages? (y/n) " yn
 case $yn in 
-  [yY] ) echo install_packages;
+  [yY] ) install_packages;
     break;;
   [nN] ) echo skipping package install;
     break;;

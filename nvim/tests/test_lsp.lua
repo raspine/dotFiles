@@ -38,6 +38,17 @@ T.test('LspAttach maps in lua buffer', function()
   end
 end)
 
+T.test('<leader>qf lets nvim fill in cursor diagnostics', function()
+  attach('sample.lua', 'lua_ls')
+  local captured
+  local orig = vim.lsp.buf.code_action
+  vim.lsp.buf.code_action = function(opts) captured = opts end
+  vim.fn.maparg('\\qf', 'n', false, true).callback()
+  vim.lsp.buf.code_action = orig
+  T.eq(captured.context.only, { 'quickfix' })
+  T.eq(captured.context.diagnostics, nil, 'diagnostics={} hides the cursor diagnostics from the server')
+end)
+
 T.test('default gr* maps removed', function()
   for _, lhs in ipairs({ 'grn', 'grr', 'gri', 'gra', 'grt', 'gO' }) do
     T.eq(vim.fn.maparg(lhs, 'n'), '', lhs)

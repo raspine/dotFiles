@@ -22,7 +22,9 @@ local function on_attach(ev)
   map({ 'n', 'x' }, '<leader>a', vim.lsp.buf.code_action, 'code action')
   map('n', '<leader>ac', vim.lsp.buf.code_action, 'code action (line)')
   map('n', '<leader>qf', function()
-    vim.lsp.buf.code_action({ context = { only = { 'quickfix' }, diagnostics = {} }, apply = true })
+    -- no `diagnostics` key: nvim then sends the diagnostics at the cursor,
+    -- which servers need to offer their fixes
+    vim.lsp.buf.code_action({ context = { only = { 'quickfix' } }, apply = true })
   end, 'quick fix')
   map('n', '<leader>o', vim.lsp.buf.document_symbol, 'document symbols')
   map('n', '<leader>O', vim.lsp.buf.workspace_symbol, 'workspace symbols')
