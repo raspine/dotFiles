@@ -16,6 +16,7 @@ vim -N -u ~/.vim/vimrc -i NONE -es \
   -c 'let g:out = [] | let g:with_buffer = 0' -c "$dump" -c "call writefile(uniq(sort(g:out)), '$tmp/vim')" -c 'qa!' </dev/null
 nvim --headless -c "edit $here/fixtures/sample.lua" \
   -c 'lua vim.wait(30000, function() return #vim.lsp.get_clients({ bufnr = 0 }) > 0 end, 200)' \
+  -c 'lua vim.wait(15000, function() vim.api.nvim_exec_autocmds("InsertEnter", { buffer = 0 }); return vim.fn.maparg("<CR>", "i") ~= "" end, 200)' \
   -c 'let g:out = [] | let g:with_buffer = 1' -c "$dump" -c "call writefile(uniq(sort(g:out)), '$tmp/nvim')" -c 'qa!' 2>/dev/null
 
 # Normalise leader so "\ev" and "<Bslash>ev" compare equal.
