@@ -1,0 +1,13 @@
+# Vim mappings intentionally absent in Neovim (mode<TAB>lhs  # reason)
+c	w!!	# cnoreabbrev w!! SudaWrite (sudo tee can't prompt in nvim)
+o	Y	# .vimrc `map Y y$`; nvim default covers normal mode only (spec: dropped)
+x	Y	# same as above
+n	\K	# from Vim's runtime man.vim ftplugin, not from .vimrc
+i	<C-E>	# coc completion-menu internals; blink.cmp handles its own menu
+i	<C-N>	# coc completion-menu internals
+i	<C-P>	# coc completion-menu internals
+i	<C-Y>	# coc completion-menu internals
+i	<Down>	# coc completion-menu internals
+i	<Up>	# coc completion-menu internals
+i	<PageDown>	# coc completion-menu internals
+i	<PageUp>	# coc completion-menu internals
