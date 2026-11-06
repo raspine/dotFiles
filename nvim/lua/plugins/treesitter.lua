@@ -5,6 +5,7 @@ local langs = {
   'cmake', 'html', 'css', 'hcl', 'make', 'markdown', 'markdown_inline', 'vim',
   'vimdoc', 'gitcommit', 'diff',
 }
+vim.g.my_ts_langs = langs -- install.sh installs these headless
 
 return {
   {

@@ -20,7 +20,7 @@ install_packages() { #{{{
   fi
 
   $aurInstaller sshrc ttf-dejavu-sans-mono-powerline-git vim-plug
-  pacman -S powerline wget
+  sudo pacman -S --needed powerline wget neovim tree-sitter-cli xclip
 } #}}}
 
 clever_ln_s() {
@@ -86,7 +86,7 @@ mkdir -p ~/.vim/after/ftplugin/
 clever_ln_s ~/dotFiles/.vimrc ~/.vim/vimrc
 clever_ln_s ~/dotFiles/ftplugin/java.vim ~/.vim/after/ftplugin/java.vim
 clever_ln_s ~/dotFiles/ftplugin/lua.vim ~/.vim/after/ftplugin/lua.vim
-clever_ln_s ~/dotFiles/after/ftplugin/c.vim ~/.vim/after/ftplugin/c.vim
+clever_ln_s ~/dotFiles/ftplugin/c.vim ~/.vim/after/ftplugin/c.vim
 clever_ln_s ~/dotFiles/ftplugin/cpp.vim ~/.vim/after/ftplugin/cpp.vim
 clever_ln_s ~/dotFiles/ftplugin/sh.vim ~/.vim/after/ftplugin/sh.vim
 clever_ln_s ~/dotFiles/ftplugin/json.vim ~/.vim/after/ftplugin/json.vim
@@ -100,3 +100,15 @@ clever_ln_s ~/dotFiles/ftplugin/html.vim ~/.vim/after/ftplugin/html.vim
 clever_ln_s ~/dotFiles/ftplugin/typescript.vim ~/.vim/after/ftplugin/typescript.vim
 clever_ln_s ~/dotFiles/ftplugin/xc.vim ~/.vim/after/ftplugin/xc.vim
 
+# node: latest LTS via nvm (copilot.lua and several LSP servers need a recent node)
+if [ -s ~/.nvm/nvm.sh ]; then
+  . ~/.nvm/nvm.sh
+  nvm install --lts && nvm alias default 'lts/*'
+fi
+
+# neovim (config in ~/dotFiles/nvim, shares ftplugin/ with vim via nvim/after/ftplugin)
+mkdir -p ~/.config
+clever_ln_s ~/dotFiles/nvim ~/.config/nvim
+nvim --headless "+Lazy! restore" +qa
+nvim --headless "+MasonInstall typescript-language-server eslint-lsp basedpyright lua-language-server bash-language-server neocmakelsp json-lsp" +qa
+nvim --headless -c "lua require('nvim-treesitter').install(vim.g.my_ts_langs):wait(600000)" -c qa
