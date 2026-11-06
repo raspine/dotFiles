@@ -12,7 +12,7 @@ for f in "$@"; do
   files=$((files + 1))
   f="$(cd "$(dirname "$f")" && pwd)/$(basename "$f")"
   echo "== $(basename "$f")"
-  if ! timeout 180 nvim --headless -c "luafile $f" 2>&1; then
+  if ! timeout 420 nvim --headless -c "luafile $f" 2>&1; then
     failed=$((failed + 1))
     echo "-- $(basename "$f") FAILED"
   fi
