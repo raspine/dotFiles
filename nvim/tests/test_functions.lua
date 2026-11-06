@@ -7,20 +7,6 @@ local function tmpdir()
   return d
 end
 
-T.test('cd_work ignores missing dir', function()
-  local before = vim.fn.getcwd()
-  vim.v.errmsg = ''
-  F.cd_work('/nonexistent/xyz')
-  T.eq(vim.fn.getcwd(), before)
-  T.eq(vim.v.errmsg, '')
-end)
-
-T.test('cd_work changes to an existing dir', function()
-  local d = tmpdir()
-  F.cd_work(d)
-  T.eq(vim.fn.resolve(vim.fn.getcwd()), vim.fn.resolve(d))
-end)
-
 T.test('InitWorkspace (\\ww) in a non-repo warns, not errors', function()
   vim.cmd('cd ' .. tmpdir())
   local got = {}

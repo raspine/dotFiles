@@ -1,14 +1,6 @@
 -- Ports of the helper functions from .vimrc ("various scripts" section).
 local M = {}
 
--- cd into dir if it exists (e.g. ~/work is missing on some machines).
-function M.cd_work(dir)
-  local path = vim.fn.expand(dir)
-  if vim.fn.isdirectory(path) == 1 then
-    vim.cmd.cd(vim.fn.fnameescape(path))
-  end
-end
-
 -- Set 'path', build ctags and open the project's main/test files.
 -- Relies on raspine/vim-git-project (GP_*), vim-obsession and fugitive.
 function M.init_workspace()

@@ -1,5 +1,4 @@
 -- Ported from the .vimrc "auto commands" section.
-local F = require('config.functions')
 
 vim.filetype.add({
   extension = { tid = 'markdown', ino = 'c' },
@@ -7,11 +6,6 @@ vim.filetype.add({
 })
 
 local group = vim.api.nvim_create_augroup('MyAutoCommands', { clear = true })
-
-vim.api.nvim_create_autocmd('VimEnter', {
-  group = group,
-  callback = function() F.cd_work('~/work') end,
-})
 
 vim.api.nvim_create_autocmd('QuickFixCmdPost', {
   group = group,
