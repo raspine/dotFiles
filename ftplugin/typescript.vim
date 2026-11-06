@@ -1,4 +1,4 @@
-set ts=4 sts=0 et sw=4 sta
+setlocal ts=4 sts=0 et sw=4 sta
 
 nmap <f4> :call InsertDeuggerLines()<cr>:wa<cr>:AsyncRun npm start<cr>
 imap <f5> <esc>:wa<cr>:AsyncRun npm run build<cr>:botright copen<cr>:wincmd p<cr>

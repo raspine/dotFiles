@@ -1,0 +1,1 @@
+../../../ftplugin/help.vim

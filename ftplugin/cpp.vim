@@ -85,7 +85,7 @@ function! s:cpp_format()"{{{
     if s:file_name == "CMakeLists.txt"
 		execute  '!cmake-format -i ' .  s:file_path
     else
-        lt s:file_path = substitute(expand('%:p'), s:monorepo_root, '', '')
+        let s:file_path = substitute(expand('%:p'), s:monorepo_root, '', '')
 		execute  '!clang-format -i ' .  s:file_path
     endif
 endfunction"}}}
@@ -211,7 +211,11 @@ nmap <F9> :wa<cr>:DirectCompile<cr>
 nmap <F10> :RunCode<cr>
 
 "folding settings
-setlocal foldmethod=syntax
+if has('nvim')
+    setlocal foldmethod=expr foldexpr=v:lua.vim.treesitter.foldexpr()
+else
+    setlocal foldmethod=syntax
+endif
 setlocal foldnestmax=1
 setlocal foldenable
 setlocal foldlevel=1
@@ -231,9 +235,11 @@ cabbrev btf -DBUILD_TESTS=On -DRUN_TESTS=Off
 cabbrev cio -DCOVERAGE_INFO=On
 cabbrev cif -DCOVERAGE_INFO=Off
 
-call airline#parts#define('cmake', {'function': 'CMakeStat'})
-let g:airline_section_a = airline#section#create(['branch'])
-let g:airline_section_b = airline#section#create(['cmake'])
+if !has('nvim')  " nvim shows CMakeStat() via lualine
+    call airline#parts#define('cmake', {'function': 'CMakeStat'})
+    let g:airline_section_a = airline#section#create(['branch'])
+    let g:airline_section_b = airline#section#create(['cmake'])
+endif
 
 " mappings for vim-target, vim-testdog, vim-breakgutter
 " run test suite directly in vim

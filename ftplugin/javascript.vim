@@ -1,4 +1,4 @@
-set ts=4 sts=0 et sw=4 sta
+setlocal ts=4 sts=0 et sw=4 sta
 
 " run node with debug arguments
 nmap <f4> :call InsertDeuggerLines()<cr>:wa<cr>:AsyncRun npm start<cr>
@@ -6,7 +6,9 @@ imap <f5> <esc>:wa<cr>:AsyncRun npm test<cr>:botright copen<cr>:wincmd p<cr>
 nmap <f5> :wa<cr>:AsyncRun npm test<cr>:botright copen<cr>:wincmd p<cr>
 " nmap <f6> :call ClearDebuggerLines()<cr>:AsyncStop<cr>
 
-command! -nargs=0 Prettier :CocCommand prettier.formatFile
+if !has('nvim')  " nvim defines :Prettier in its LSP config
+    command! -nargs=0 Prettier :CocCommand prettier.formatFile
+endif
 
 " nnoremap <leader>dr :call DebugNodeApp() <cr>
 

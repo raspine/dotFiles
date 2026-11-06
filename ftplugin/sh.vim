@@ -1,6 +1,6 @@
-set ts=2 sw=2 et
+setlocal ts=2 sw=2 et
 
 "folding settings
-set foldmethod=marker
-set foldenable
-set foldlevel=1
+setlocal foldmethod=marker
+setlocal foldenable
+setlocal foldlevel=1

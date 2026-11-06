@@ -1,0 +1,1 @@
+../../../ftplugin/matlab.vim
