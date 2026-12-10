@@ -3,6 +3,13 @@
 # ~/.bashrc
 #
 
+# secrets (YouTrack/Jenkins tokens etc.): untracked KEY=value file, one per machine.
+# Loaded here (before the interactive guard) so every shell gets them: terminals,
+# tmux, plain ssh, sshrc logins and `ssh host cmd`. Also read by systemd (environment.d).
+if [ -r ~/.config/environment.d/secrets.conf ]; then
+    set -a; . ~/.config/environment.d/secrets.conf; set +a
+fi
+
 # If not running interactively, don't do anything
 [[ $- != *i* ]] && return
 
